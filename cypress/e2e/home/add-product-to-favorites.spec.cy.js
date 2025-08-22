@@ -8,8 +8,8 @@ describe('Favoritos: adicionar e remover', () => {
     cy.aliasNetworkCartFlow();
     cy.aliasFavoritesApi(); 
 
-    cy.get('@fav').then(({ storeId }) => {
-      ProductsPage.visitStore(storeId);
+    cy.get('@fav').then(({ tenantId }) => {
+      ProductsPage.visitStore(tenantId);
     });
     cy.waitCartFlowReady();
   });

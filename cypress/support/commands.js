@@ -1,5 +1,5 @@
 import { Routes } from './utils/routes';
-import LoginPage from './pages/login/login.page';
+import LoginPage from './pages/auth/login.page';
 
 // --- Sessão de login
 Cypress.Commands.add('loginSession', () => {
@@ -35,17 +35,7 @@ Cypress.Commands.add('aliasFavoritesApi', () => {
 });
 
 // --- Helpers de auth + IDs
-Cypress.Commands.add('getAuth', () => {
-  return cy.window().then((win) => {
-    const token = win.localStorage.getItem('@Vendas360App:token');
-    const raw = win.localStorage.getItem('@Vendas360App:customer_data');
-    const customer = raw ? JSON.parse(raw) : null;
-    const customerId = customer?.id || customer?._id || customer?.customerId;
-    expect(token, 'auth token').to.be.a('string').and.not.be.empty;
-    expect(customerId, 'customerId').to.be.a('string').and.not.be.empty;
-    return { token, customerId };
-  });
-});
+
 
 Cypress.Commands.add('getProductIdByName', (productName) => {
   return cy.contains('a', productName, { timeout: 20000 })

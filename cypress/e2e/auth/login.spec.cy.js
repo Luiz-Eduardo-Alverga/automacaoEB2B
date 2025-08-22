@@ -1,4 +1,4 @@
-import LoginPage from "../../support/pages/login/login.page"
+import LoginPage from "../../support/pages/auth/login.page"
 
 describe('Login com credenciais válidas', () => {
   it('Deve logar com credenciais válidas', () => {

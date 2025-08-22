@@ -1,6 +1,6 @@
 import ProductsPage from '../../support/pages/products/products.page';
 
-describe('Adicionar produto no carrinho', () => {
+describe('Alterar quantidade do produto', () => {
   beforeEach(() => {
 
     cy.fixture('cart').as('cart');
@@ -8,21 +8,18 @@ describe('Adicionar produto no carrinho', () => {
     cy.loginSession();
     cy.aliasNetworkCartFlow();
 
-    cy.get('@cart').then(({ storeId }) => {
-      ProductsPage.visitStore(storeId);
+    cy.get('@cart').then(({ tenantId }) => {
+      ProductsPage.visitStore(tenantId);
     });
 
     cy.waitCartFlowReady();
   });
 
-  it('Deve adicionar um produto no carrinho', () => {
+  it('Deve aumentar e diminuir a quantidade do produto no carrosel', () => {
     cy.get('@cart').then(({ categoryId, productName }) => {
       ProductsPage.goToCategory(categoryId);
-      ProductsPage.addProductByName(productName);
+      ProductsPage.adjustQuantityByName(productName, 3, 2);
     });
-
-    cy.wait('@addItem')
-      .its('response.statusCode')
-      .should('be.oneOf', [200, 201]);
+    
   });
 });

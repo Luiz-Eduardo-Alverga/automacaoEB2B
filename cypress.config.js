@@ -15,7 +15,7 @@ module.exports = defineConfig({
 
     defaultCommandTimeout: 25000,
     viewportWidth: 1366,
-    viewportHeight: 768,
+    viewportHeight: 1200,
 
     video: true,
     screenshotsFolder: 'cypress/reports/screenshots',
@@ -27,7 +27,7 @@ module.exports = defineConfig({
     }
   },
 
-  // Multireporters: terminal (spec) + mochawesome (json -> html)
+  
   reporter: 'cypress-multi-reporters',
   reporterOptions: {
     reporterEnabled: 'spec, mochawesome',
